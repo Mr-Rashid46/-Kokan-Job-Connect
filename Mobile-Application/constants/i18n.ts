@@ -1,0 +1,40 @@
+export type Language = 'en' | 'mr' | 'hi';
+
+export const Translations: Record<Language, Record<string, string>> = {
+  en: {
+    appName: 'Kokan Job Connect',
+    tagline: 'Local Jobs & Opportunities in Raigad & Konkan',
+    searchPlaceholder: 'Search jobs, skills, companies...',
+    applyNow: 'Apply Now',
+    applied: 'Applied',
+    postJob: 'Post a Job',
+    myApplications: 'My Applications',
+    login: 'Sign In',
+    register: 'Create Account',
+    noJobs: 'No active jobs found.',
+  },
+  mr: {
+    appName: 'कोकण जॉब कनेक्ट',
+    tagline: 'रायगड आणि कोकणातील स्थानिक नोकऱ्या आणि संधी',
+    searchPlaceholder: 'नोकरी, कौशल्य किंवा कंपनी शोधा...',
+    applyNow: 'अर्ज करा',
+    applied: 'अर्ज केला आहे',
+    postJob: 'नोकरी पोस्ट करा',
+    myApplications: 'माझे अर्ज',
+    login: 'लॉगिन करा',
+    register: 'नवीन खाते तयार करा',
+    noJobs: 'कोणत्याही नोकऱ्या उपलब्ध नाहीत.',
+  },
+  hi: {
+    appName: 'कोंकण जॉब कनेक्ट',
+    tagline: 'रायगढ़ और कोंकण में स्थानीय नौकरियां और अवसर',
+    searchPlaceholder: 'नौकरी, कौशल या कंपनी खोजें...',
+    applyNow: 'आवेदन करें',
+    applied: 'आवेदन किया गया',
+    postJob: 'नौकरी पोस्ट करें',
+    myApplications: 'मेरे आवेदन',
+    login: 'लॉगिन करें',
+    register: 'नया खाता बनाएं',
+    noJobs: 'कोई सक्रिय नौकरी नहीं मिली।',
+  },
+};

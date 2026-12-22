@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Kokan Job Connect",
+    "slug": "kokan-job-connect",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "kokanjobconnect",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#0B2545",
+      "resizeMode": "contain"
+    },
+    "android": {
+      "package": "in.kokanjobconnect.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B2545"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-asset"
+    ]
+  }
+}
