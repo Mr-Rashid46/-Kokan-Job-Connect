@@ -16,6 +16,7 @@ import { useAuth } from '../services/auth';
 export default function LoginScreen() {
   const router = useRouter();
   const { login } = useAuth();
+  const [selectedRole, setSelectedRole] = useState<'JOB_SEEKER' | 'EMPLOYER'>('JOB_SEEKER');
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -32,6 +33,14 @@ export default function LoginScreen() {
     setLoading(true);
     try {
       const user = await login(identifier.trim(), password);
+      if (selectedRole === 'EMPLOYER' && user.role !== 'EMPLOYER') {
+        setError('This account is a Job Seeker account. Please select "Job Seeker" above to sign in.');
+        return;
+      }
+      if (selectedRole === 'JOB_SEEKER' && user.role === 'EMPLOYER') {
+        setError('This account is an Employer account. Please select "Employer" above to sign in.');
+        return;
+      }
       if (user.role === 'EMPLOYER') {
         router.replace('/employer');
       } else {
@@ -49,6 +58,20 @@ export default function LoginScreen() {
       <View style={styles.card}>
         <Text style={styles.brand}>Kokan Job Connect</Text>
         <Text style={styles.subtitle}>Sign in to your account</Text>
+
+        <View style={styles.roleRow}>
+          {(['JOB_SEEKER', 'EMPLOYER'] as const).map((r) => (
+            <TouchableOpacity
+              key={r}
+              onPress={() => setSelectedRole(r)}
+              style={[styles.roleBtn, selectedRole === r && styles.roleBtnActive]}
+            >
+              <Text style={[styles.roleText, selectedRole === r && styles.roleTextActive]}>
+                {r === 'JOB_SEEKER' ? 'Job Seeker' : 'Employer'}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
 
         {error ? (
           <View style={styles.errorBox}>
@@ -115,9 +138,11 @@ export default function LoginScreen() {
 
         <TouchableOpacity
           style={styles.secondaryButton}
-          onPress={() => router.push('/register')}
+          onPress={() => router.push(`/register?role=${selectedRole}`)}
         >
-          <Text style={styles.secondaryButtonText}>Create Account</Text>
+          <Text style={styles.secondaryButtonText}>
+            Create {selectedRole === 'EMPLOYER' ? 'Employer' : 'Job Seeker'} Account
+          </Text>
         </TouchableOpacity>
       </View>
     </ScrollView>
@@ -149,8 +174,20 @@ const styles = StyleSheet.create({
     color: Colors.textMuted,
     textAlign: 'center',
     marginTop: 4,
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.md,
   },
+  roleRow: { flexDirection: 'row', gap: Spacing.sm, marginBottom: Spacing.md },
+  roleBtn: {
+    flex: 1,
+    padding: Spacing.sm,
+    borderRadius: Radius.md,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    alignItems: 'center',
+  },
+  roleBtnActive: { backgroundColor: Colors.navy, borderColor: Colors.navy },
+  roleText: { fontWeight: '600', color: Colors.text },
+  roleTextActive: { color: Colors.white },
   errorBox: {
     backgroundColor: '#FEE2E2',
     borderRadius: Radius.sm,

@@ -8,14 +8,17 @@ import {
   ScrollView,
   ActivityIndicator,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Colors, Spacing, Radius } from '../constants/theme';
 import { useAuth } from '../services/auth';
 
 export default function RegisterScreen() {
   const router = useRouter();
+  const { role: initialRole } = useLocalSearchParams<{ role?: 'JOB_SEEKER' | 'EMPLOYER' }>();
   const { register } = useAuth();
-  const [role, setRole] = useState<'JOB_SEEKER' | 'EMPLOYER'>('JOB_SEEKER');
+  const [role, setRole] = useState<'JOB_SEEKER' | 'EMPLOYER'>(
+    initialRole === 'EMPLOYER' ? 'EMPLOYER' : 'JOB_SEEKER',
+  );
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');

@@ -17,6 +17,7 @@ export default function RootLayout() {
         <Stack.Screen name="register" options={{ title: 'Create Account' }} />
         <Stack.Screen name="forgot-password" options={{ title: 'Reset Password' }} />
         <Stack.Screen name="job/[id]" options={{ title: 'Job Details' }} />
+        <Stack.Screen name="job/apply" options={{ title: 'Apply for Job' }} />
         <Stack.Screen name="applications" options={{ title: 'My Applications' }} />
         <Stack.Screen name="saved" options={{ title: 'Saved Jobs' }} />
         <Stack.Screen name="notifications" options={{ title: 'Notifications' }} />

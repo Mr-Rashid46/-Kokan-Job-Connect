@@ -48,21 +48,15 @@ export default function JobDetailScreen() {
       .finally(() => setLoading(false));
   }, [id]);
 
-  const handleApply = async () => {
+  const handleApply = () => {
     if (!user) {
       router.push('/login');
       return;
     }
-    setApplying(true);
-    try {
-      await apiRequest(`/applications/jobs/${id}/apply`, { method: 'POST', body: JSON.stringify({}) });
-      setApplied(true);
-      Alert.alert('Application Submitted', 'Your application has been sent to the employer.');
-    } catch (err: any) {
-      Alert.alert('Could Not Apply', err.message || 'Failed to apply');
-    } finally {
-      setApplying(false);
-    }
+    if (!job) return;
+    router.push(
+      `/job/apply?jobId=${id}&title=${encodeURIComponent(job.title)}&company=${encodeURIComponent(job.employer.companyName)}`,
+    );
   };
 
   const handleToggleSave = async () => {
